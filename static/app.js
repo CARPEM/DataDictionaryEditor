@@ -93,8 +93,10 @@ document.querySelectorAll('.tab').forEach(btn => {
     btn.classList.add('active');
     const target = btn.dataset.tab;
     document.getElementById('tab-dictionary').classList.toggle('hidden', target !== 'dictionary');
+    document.getElementById('tab-import').classList.toggle('hidden', target !== 'import');
     document.getElementById('tab-admin').classList.toggle('hidden', target !== 'admin');
     if (target === 'admin') renderAllConfigLists();
+    if (target === 'import') populateImportReach();
   });
 });
 
@@ -775,6 +777,174 @@ document.getElementById('btn-patient-export').addEventListener('click', async ()
     notify('Vue patient exportée.');
   } catch (err) {
     notify('Export patient échoué : ' + err.message, 'error');
+  }
+});
+
+// ── FHIR Questionnaire import ────────────────────────────────────────────
+let importParsedElements = [];
+const notifImport      = document.getElementById('notification-import');
+const importFile       = document.getElementById('import-file');
+const btnImportParse   = document.getElementById('btn-import-parse');
+const importMeta       = document.getElementById('import-meta');
+const importPreview    = document.getElementById('import-preview-wrapper');
+const importTbody      = document.getElementById('import-tbody');
+const importCheckAll   = document.getElementById('import-check-all');
+
+function notifyImport(msg, type = 'success') {
+  notifImport.textContent = msg;
+  notifImport.className = `notification ${type}`;
+  clearTimeout(notifyImport._timer);
+  notifyImport._timer = setTimeout(() => { notifImport.className = 'notification hidden'; }, 5000);
+}
+
+function populateImportReach() {
+  const div = document.getElementById('import-reach-checkboxes');
+  if (!div) return;
+  div.innerHTML = configLists.reach.map(r => `
+    <label>
+      <input type="checkbox" name="import_reach_cb" value="${escHtml(r.value)}" />
+      <span>${escHtml(r.value)}</span>
+    </label>
+  `).join('');
+  if (!configLists.reach.length) {
+    div.innerHTML = '<span style="color:var(--muted);font-size:12px">No reach values configured. Add them in the Admin tab.</span>';
+  }
+  updateParseButtonState();
+  div.addEventListener('change', updateParseButtonState);
+}
+
+function getImportReach() {
+  return Array.from(
+    document.querySelectorAll('#import-reach-checkboxes input[type="checkbox"]:checked')
+  ).map(cb => cb.value);
+}
+
+function updateParseButtonState() {
+  const hasReach = getImportReach().length > 0;
+  const hasFile  = importFile.files.length > 0;
+  btnImportParse.disabled = !(hasReach && hasFile);
+}
+
+importFile.addEventListener('change', updateParseButtonState);
+
+btnImportParse.addEventListener('click', async () => {
+  const reach = getImportReach();
+  if (!reach.length) { notifyImport('Select at least one reach value.', 'error'); return; }
+  const file = importFile.files[0];
+  if (!file) { notifyImport('Select a JSON file.', 'error'); return; }
+
+  const formData = new FormData();
+  formData.append('file', file);
+  formData.append('reach', JSON.stringify(reach));
+
+  btnImportParse.disabled = true;
+  btnImportParse.textContent = 'Parsing\u2026';
+  try {
+    const res = await fetch('/import/fhir-questionnaire', { method: 'POST', body: formData });
+    if (!res.ok) {
+      const err = await res.json().catch(() => ({ detail: res.statusText }));
+      throw new Error(err.detail || res.statusText);
+    }
+    const data = await res.json();
+    importParsedElements = data.elements;
+    renderImportMeta(data.metadata, data.elements.length);
+    renderImportPreview(data.elements);
+    notifyImport(`Parsed ${data.elements.length} elements from "${data.metadata.title || data.metadata.name || 'questionnaire'}".`);
+  } catch (err) {
+    notifyImport('Parse failed: ' + err.message, 'error');
+    importMeta.classList.add('hidden');
+    importPreview.classList.add('hidden');
+  } finally {
+    btnImportParse.textContent = 'Parse questionnaire';
+    updateParseButtonState();
+  }
+});
+
+function renderImportMeta(meta, count) {
+  importMeta.innerHTML = `
+    <div class="meta-grid">
+      <span class="meta-label">Name:</span><span>${escHtml(meta.name || meta.id || '\u2014')}</span>
+      <span class="meta-label">Title:</span><span>${escHtml(meta.title || '\u2014')}</span>
+      <span class="meta-label">Status:</span><span>${badgeHtml(meta.status || 'unknown')}</span>
+      <span class="meta-label">Date:</span><span>${escHtml(meta.date || '\u2014')}</span>
+      <span class="meta-label">Elements:</span><span>${count}</span>
+    </div>
+  `;
+  importMeta.classList.remove('hidden');
+}
+
+function renderImportPreview(elems) {
+  document.getElementById('import-preview-title').textContent = `Parsed elements (${elems.length})`;
+  importTbody.innerHTML = elems.map((el, i) => `
+    <tr>
+      <td class="col-check"><input type="checkbox" class="import-row-cb" data-idx="${i}" checked /></td>
+      <td title="${escHtml(el.group)}">${escHtml(el.group)}</td>
+      <td title="${escHtml(el.data_name_fr)}">${escHtml(el.data_name_fr)}</td>
+      <td>${escHtml(el._fhir_type)}${el._required ? ' <span class="badge badge-draft" style="font-size:10px">req</span>' : ''}</td>
+      <td title="${escHtml(el.identifier)}" class="import-id-cell">${escHtml(el.identifier)}</td>
+      <td title="${escHtml(el.description_plain_fr)}">${escHtml(truncate(el.description_plain_fr, 50))}</td>
+      <td>${escHtml(el.snomed_ct || '')}</td>
+    </tr>
+  `).join('');
+  importCheckAll.checked = true;
+  importPreview.classList.remove('hidden');
+}
+
+// Select all / none
+importCheckAll.addEventListener('change', () => {
+  const checked = importCheckAll.checked;
+  importTbody.querySelectorAll('.import-row-cb').forEach(cb => { cb.checked = checked; });
+});
+
+document.getElementById('btn-import-select-all').addEventListener('click', () => {
+  importCheckAll.checked = true;
+  importTbody.querySelectorAll('.import-row-cb').forEach(cb => { cb.checked = true; });
+});
+
+document.getElementById('btn-import-select-none').addEventListener('click', () => {
+  importCheckAll.checked = false;
+  importTbody.querySelectorAll('.import-row-cb').forEach(cb => { cb.checked = false; });
+});
+
+// Confirm import
+document.getElementById('btn-import-confirm').addEventListener('click', async () => {
+  const selected = [];
+  importTbody.querySelectorAll('.import-row-cb:checked').forEach(cb => {
+    const idx = parseInt(cb.dataset.idx, 10);
+    if (importParsedElements[idx]) selected.push(importParsedElements[idx]);
+  });
+
+  if (!selected.length) { notifyImport('No elements selected.', 'error'); return; }
+
+  const btn = document.getElementById('btn-import-confirm');
+  btn.disabled = true;
+  btn.textContent = 'Importing\u2026';
+  try {
+    const res = await fetch('/import/fhir-questionnaire/confirm', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(selected),
+    });
+    if (!res.ok) {
+      const err = await res.json().catch(() => ({ detail: res.statusText }));
+      throw new Error(err.detail || res.statusText);
+    }
+    const result = await res.json();
+    let msg = `Imported ${result.created} element(s).`;
+    if (result.skipped.length) {
+      msg += ` Skipped ${result.skipped.length} (duplicate identifier).`;
+    }
+    notifyImport(msg);
+    loadElements();
+    importPreview.classList.add('hidden');
+    importMeta.classList.add('hidden');
+    importParsedElements = [];
+    importFile.value = '';
+  } catch (err) {
+    notifyImport('Import failed: ' + err.message, 'error');
+  } finally {
+    btn.disabled = false;
+    btn.textContent = 'Import selected';
   }
 });
 

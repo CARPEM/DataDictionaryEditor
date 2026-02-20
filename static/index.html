@@ -12,6 +12,7 @@
   <h1>Oncology Data Dictionary</h1>
   <nav id="tabs">
     <button class="tab active" data-tab="dictionary">Dictionary</button>
+    <button class="tab" data-tab="import">&#8681; Import</button>
     <button class="tab" data-tab="admin">&#9881; Administration</button>
   </nav>
   <div id="header-actions">
@@ -75,6 +76,64 @@
   </div>
 
 </div><!-- /tab-dictionary -->
+
+<!-- ══════════════════════════════════════════════════════════════════════ -->
+<!--  IMPORT TAB                                                           -->
+<!-- ══════════════════════════════════════════════════════════════════════ -->
+<div id="tab-import" class="hidden">
+  <div id="notification-import" class="notification hidden" style="margin:10px 20px"></div>
+
+  <div class="import-controls">
+    <div class="import-panel">
+      <h2>Import FHIR Questionnaire</h2>
+      <p class="import-hint">Upload a FHIR Questionnaire JSON file to extract data elements. Select reach values before parsing.</p>
+
+      <div class="import-row">
+        <label class="import-label">Reach <span class="hint">(select one or more)</span>
+          <div class="checkbox-list" id="import-reach-checkboxes"></div>
+        </label>
+      </div>
+
+      <div class="import-row">
+        <label class="import-label">Questionnaire file
+          <input type="file" id="import-file" accept=".json,application/json" />
+        </label>
+        <button id="btn-import-parse" class="btn btn-primary" disabled>Parse questionnaire</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Metadata summary (shown after parsing) -->
+  <div id="import-meta" class="import-meta hidden"></div>
+
+  <!-- Preview table (shown after parsing) -->
+  <div id="import-preview-wrapper" class="hidden">
+    <div class="import-preview-header">
+      <h3 id="import-preview-title">Parsed elements</h3>
+      <div class="import-preview-actions">
+        <button id="btn-import-select-all" class="btn btn-ghost btn-sm">Select all</button>
+        <button id="btn-import-select-none" class="btn btn-ghost btn-sm">Select none</button>
+        <button id="btn-import-confirm" class="btn btn-primary">Import selected</button>
+      </div>
+    </div>
+    <div class="import-table-wrap">
+      <table id="import-table">
+        <thead>
+          <tr>
+            <th class="col-check"><input type="checkbox" id="import-check-all" checked /></th>
+            <th>Group path</th>
+            <th>Name</th>
+            <th>FHIR type</th>
+            <th>Identifier</th>
+            <th>Description</th>
+            <th>SNOMED CT</th>
+          </tr>
+        </thead>
+        <tbody id="import-tbody"></tbody>
+      </table>
+    </div>
+  </div>
+</div><!-- /tab-import -->
 
 <!-- ══════════════════════════════════════════════════════════════════════ -->
 <!--  ADMIN TAB                                                            -->

@@ -1,0 +1,1646 @@
+{
+  "resourceType": "Questionnaire",
+  "id": "IGCARPEM",
+  "meta": {
+    "versionId": "4",
+    "lastUpdated": "2025-09-17T15:21:38.081+00:00"
+  },
+  "name": "IGCARPEM",
+  "title": "IG CARPEM",
+  "status": "draft",
+  "date": "2025-09-16",
+  "lastReviewDate": "2025-09-16",
+  "item": [
+    {
+      "linkId": "8208739102525",
+      "text": "Patient",
+      "type": "group",
+      "item": [
+        {
+          "linkId": "6477974090896",
+          "text": "ID Patient",
+          "type": "string",
+          "required": true,
+          "repeats": false,
+          "item": [
+            {
+              "extension": [
+                {
+                  "url": "http://hl7.org/fhir/StructureDefinition/questionnaire-itemControl",
+                  "valueCodeableConcept": {
+                    "coding": [
+                      {
+                        "system": "http://hl7.org/fhir/questionnaire-item-control",
+                        "code": "help",
+                        "display": "Help-Button"
+                      }
+                    ],
+                    "text": "Intention"
+                  }
+                }
+              ],
+              "linkId": "6477974090896_intention",
+              "text": "ID du patient",
+              "type": "display"
+            }
+          ]
+        },
+        {
+          "linkId": "5913969707741",
+          "text": "Date de naissance",
+          "type": "date",
+          "required": true,
+          "repeats": false,
+          "item": [
+            {
+              "extension": [
+                {
+                  "url": "http://hl7.org/fhir/StructureDefinition/questionnaire-itemControl",
+                  "valueCodeableConcept": {
+                    "coding": [
+                      {
+                        "system": "http://hl7.org/fhir/questionnaire-item-control",
+                        "code": "help",
+                        "display": "Help-Button"
+                      }
+                    ],
+                    "text": "Intention"
+                  }
+                }
+              ],
+              "linkId": "5913969707741_intention",
+              "text": "Date de naissance du patient",
+              "type": "display"
+            }
+          ]
+        },
+        {
+          "linkId": "4400472854039",
+          "text": "Sexe",
+          "type": "choice",
+          "required": true,
+          "repeats": false,
+          "answerValueSet": "http://terminology.hl7.org/ValueSet/sex-parameter-for-clinical-use",
+          "item": [
+            {
+              "extension": [
+                {
+                  "url": "http://hl7.org/fhir/StructureDefinition/questionnaire-itemControl",
+                  "valueCodeableConcept": {
+                    "coding": [
+                      {
+                        "system": "http://hl7.org/fhir/questionnaire-item-control",
+                        "code": "help",
+                        "display": "Help-Button"
+                      }
+                    ],
+                    "text": "Intention"
+                  }
+                }
+              ],
+              "linkId": "4400472854039_intention",
+              "text": "Sexe du patient",
+              "type": "display"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "linkId": "2751334129445",
+      "text": "Cancer",
+      "type": "group",
+      "item": [
+        {
+          "linkId": "8932373139929",
+          "text": "ID Patient",
+          "type": "string",
+          "required": true,
+          "repeats": false,
+          "item": [
+            {
+              "extension": [
+                {
+                  "url": "http://hl7.org/fhir/StructureDefinition/questionnaire-itemControl",
+                  "valueCodeableConcept": {
+                    "coding": [
+                      {
+                        "system": "http://hl7.org/fhir/questionnaire-item-control",
+                        "code": "help",
+                        "display": "Help-Button"
+                      }
+                    ],
+                    "text": "Intention"
+                  }
+                }
+              ],
+              "linkId": "8932373139929_intention",
+              "text": "ID Patient",
+              "type": "display"
+            }
+          ]
+        },
+        {
+          "linkId": "4601510452813",
+          "text": "ID Cancer",
+          "type": "string",
+          "required": true,
+          "repeats": false,
+          "item": [
+            {
+              "extension": [
+                {
+                  "url": "http://hl7.org/fhir/StructureDefinition/questionnaire-itemControl",
+                  "valueCodeableConcept": {
+                    "coding": [
+                      {
+                        "system": "http://hl7.org/fhir/questionnaire-item-control",
+                        "code": "help",
+                        "display": "Help-Button"
+                      }
+                    ],
+                    "text": "Intention"
+                  }
+                }
+              ],
+              "linkId": "4601510452813_intention",
+              "text": "ID Cancer",
+              "type": "display"
+            }
+          ]
+        },
+        {
+          "linkId": "8922905085465",
+          "text": "Date de diagnostic",
+          "type": "date",
+          "required": true,
+          "repeats": false,
+          "item": [
+            {
+              "extension": [
+                {
+                  "url": "http://hl7.org/fhir/StructureDefinition/questionnaire-itemControl",
+                  "valueCodeableConcept": {
+                    "coding": [
+                      {
+                        "system": "http://hl7.org/fhir/questionnaire-item-control",
+                        "code": "help",
+                        "display": "Help-Button"
+                      }
+                    ],
+                    "text": "Intention"
+                  }
+                }
+              ],
+              "linkId": "8922905085465_intention",
+              "text": "Date de diagnostic du cancer",
+              "type": "display"
+            }
+          ]
+        },
+        {
+          "linkId": "4755451543756",
+          "text": "Localisation",
+          "type": "choice",
+          "required": true,
+          "repeats": false,
+          "answerValueSet": "http://purl.bioontology.org/ontology/SNOMEDCT/123037004",
+          "item": [
+            {
+              "extension": [
+                {
+                  "url": "http://hl7.org/fhir/StructureDefinition/questionnaire-itemControl",
+                  "valueCodeableConcept": {
+                    "coding": [
+                      {
+                        "system": "http://hl7.org/fhir/questionnaire-item-control",
+                        "code": "help",
+                        "display": "Help-Button"
+                      }
+                    ],
+                    "text": "Intention"
+                  }
+                }
+              ],
+              "linkId": "4755451543756_intention",
+              "text": "Localisation du cancer",
+              "type": "display"
+            }
+          ]
+        },
+        {
+          "linkId": "9464211234726",
+          "text": "Stade oncologique",
+          "type": "group",
+          "item": [
+            {
+              "linkId": "5894377914063",
+              "text": "ID Cancer",
+              "type": "string",
+              "required": true,
+              "repeats": false,
+              "item": [
+                {
+                  "extension": [
+                    {
+                      "url": "http://hl7.org/fhir/StructureDefinition/questionnaire-itemControl",
+                      "valueCodeableConcept": {
+                        "coding": [
+                          {
+                            "system": "http://hl7.org/fhir/questionnaire-item-control",
+                            "code": "help",
+                            "display": "Help-Button"
+                          }
+                        ],
+                        "text": "Intention"
+                      }
+                    }
+                  ],
+                  "linkId": "5894377914063_intention",
+                  "text": "ID Cancer",
+                  "type": "display"
+                }
+              ]
+            },
+            {
+              "linkId": "9494339568066",
+              "text": "ID Stade oncologique",
+              "type": "string",
+              "required": true,
+              "repeats": false,
+              "item": [
+                {
+                  "extension": [
+                    {
+                      "url": "http://hl7.org/fhir/StructureDefinition/questionnaire-itemControl",
+                      "valueCodeableConcept": {
+                        "coding": [
+                          {
+                            "system": "http://hl7.org/fhir/questionnaire-item-control",
+                            "code": "help",
+                            "display": "Help-Button"
+                          }
+                        ],
+                        "text": "Intention"
+                      }
+                    }
+                  ],
+                  "linkId": "9494339568066_intention",
+                  "text": "ID Stade oncologique",
+                  "type": "display"
+                }
+              ]
+            },
+            {
+              "linkId": "70374948734",
+              "text": "Valeur",
+              "type": "choice",
+              "required": true,
+              "repeats": false,
+              "answerOption": [
+                {
+                  "valueCoding": {
+                    "display": "primitif"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "display": "métastases"
+                  }
+                }
+              ],
+              "item": [
+                {
+                  "extension": [
+                    {
+                      "url": "http://hl7.org/fhir/StructureDefinition/questionnaire-itemControl",
+                      "valueCodeableConcept": {
+                        "coding": [
+                          {
+                            "system": "http://hl7.org/fhir/questionnaire-item-control",
+                            "code": "help",
+                            "display": "Help-Button"
+                          }
+                        ],
+                        "text": "Intention"
+                      }
+                    }
+                  ],
+                  "linkId": "70374948734_intention",
+                  "text": "valeur du stade oncologique",
+                  "type": "display"
+                }
+              ]
+            },
+            {
+              "linkId": "2689791333962",
+              "text": "Date de mesure",
+              "type": "date",
+              "required": true,
+              "repeats": false,
+              "item": [
+                {
+                  "extension": [
+                    {
+                      "url": "http://hl7.org/fhir/StructureDefinition/questionnaire-itemControl",
+                      "valueCodeableConcept": {
+                        "coding": [
+                          {
+                            "system": "http://hl7.org/fhir/questionnaire-item-control",
+                            "code": "help",
+                            "display": "Help-Button"
+                          }
+                        ],
+                        "text": "Intention"
+                      }
+                    }
+                  ],
+                  "linkId": "2689791333962_intention",
+                  "text": "Date de mesure du stade oncologique",
+                  "type": "display"
+                }
+              ]
+            },
+            {
+              "linkId": "6352080437416",
+              "text": "Valeur Stade",
+              "type": "string",
+              "required": true,
+              "repeats": false,
+              "item": [
+                {
+                  "extension": [
+                    {
+                      "url": "http://hl7.org/fhir/StructureDefinition/questionnaire-itemControl",
+                      "valueCodeableConcept": {
+                        "coding": [
+                          {
+                            "system": "http://hl7.org/fhir/questionnaire-item-control",
+                            "code": "help",
+                            "display": "Help-Button"
+                          }
+                        ],
+                        "text": "Intention"
+                      }
+                    }
+                  ],
+                  "linkId": "6352080437416_intention",
+                  "text": "Valeur Stade pour le calcul du stade oncologique",
+                  "type": "display"
+                }
+              ]
+            },
+            {
+              "linkId": "7473552195085",
+              "text": "Valeur Localisation",
+              "type": "string",
+              "required": true,
+              "repeats": false,
+              "item": [
+                {
+                  "extension": [
+                    {
+                      "url": "http://hl7.org/fhir/StructureDefinition/questionnaire-itemControl",
+                      "valueCodeableConcept": {
+                        "coding": [
+                          {
+                            "system": "http://hl7.org/fhir/questionnaire-item-control",
+                            "code": "help",
+                            "display": "Help-Button"
+                          }
+                        ],
+                        "text": "Intention"
+                      }
+                    }
+                  ],
+                  "linkId": "7473552195085_intention",
+                  "text": "Valeur Localisation pour le calcul du stade oncologique",
+                  "type": "display"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "linkId": "9771049582545",
+          "text": "Stade",
+          "type": "group",
+          "item": [
+            {
+              "linkId": "3721117319481",
+              "text": "ID Cancer",
+              "type": "string",
+              "required": true,
+              "repeats": false,
+              "item": [
+                {
+                  "extension": [
+                    {
+                      "url": "http://hl7.org/fhir/StructureDefinition/questionnaire-itemControl",
+                      "valueCodeableConcept": {
+                        "coding": [
+                          {
+                            "system": "http://hl7.org/fhir/questionnaire-item-control",
+                            "code": "help",
+                            "display": "Help-Button"
+                          }
+                        ],
+                        "text": "Intention"
+                      }
+                    }
+                  ],
+                  "linkId": "3721117319481_intention",
+                  "text": "Cancer ID",
+                  "type": "display"
+                }
+              ]
+            },
+            {
+              "linkId": "8764318853189",
+              "text": "ID Stade",
+              "type": "string",
+              "required": true,
+              "repeats": false,
+              "item": [
+                {
+                  "extension": [
+                    {
+                      "url": "http://hl7.org/fhir/StructureDefinition/questionnaire-itemControl",
+                      "valueCodeableConcept": {
+                        "coding": [
+                          {
+                            "system": "http://hl7.org/fhir/questionnaire-item-control",
+                            "code": "help",
+                            "display": "Help-Button"
+                          }
+                        ],
+                        "text": "Intention"
+                      }
+                    }
+                  ],
+                  "linkId": "8764318853189_intention",
+                  "text": "ID Stade",
+                  "type": "display"
+                }
+              ]
+            },
+            {
+              "linkId": "9330457784841",
+              "text": "Valeur",
+              "type": "quantity",
+              "required": true,
+              "repeats": false,
+              "item": [
+                {
+                  "extension": [
+                    {
+                      "url": "http://hl7.org/fhir/StructureDefinition/questionnaire-itemControl",
+                      "valueCodeableConcept": {
+                        "coding": [
+                          {
+                            "system": "http://hl7.org/fhir/questionnaire-item-control",
+                            "code": "help",
+                            "display": "Help-Button"
+                          }
+                        ],
+                        "text": "Intention"
+                      }
+                    }
+                  ],
+                  "linkId": "9330457784841_intention",
+                  "text": "Valeur du stade",
+                  "type": "display"
+                }
+              ]
+            },
+            {
+              "linkId": "1729557098340",
+              "text": "Date de mesure",
+              "type": "date",
+              "required": true,
+              "repeats": false,
+              "item": [
+                {
+                  "extension": [
+                    {
+                      "url": "http://hl7.org/fhir/StructureDefinition/questionnaire-itemControl",
+                      "valueCodeableConcept": {
+                        "coding": [
+                          {
+                            "system": "http://hl7.org/fhir/questionnaire-item-control",
+                            "code": "help",
+                            "display": "Help-Button"
+                          }
+                        ],
+                        "text": "Intention"
+                      }
+                    }
+                  ],
+                  "linkId": "1729557098340_intention",
+                  "text": "Date de mesure du stade du cancer",
+                  "type": "display"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "linkId": "1392418344152",
+      "text": "Suivi",
+      "type": "group",
+      "item": [
+        {
+          "linkId": "9824854113646",
+          "text": "Réponse",
+          "type": "group",
+          "item": [
+            {
+              "linkId": "6902673610075",
+              "text": "Critère d'imagerie",
+              "type": "group",
+              "item": [
+                {
+                  "linkId": "4845163953555",
+                  "text": "ID Critère d'imagerie",
+                  "type": "string",
+                  "item": [
+                    {
+                      "extension": [
+                        {
+                          "url": "http://hl7.org/fhir/StructureDefinition/questionnaire-itemControl",
+                          "valueCodeableConcept": {
+                            "coding": [
+                              {
+                                "system": "http://hl7.org/fhir/questionnaire-item-control",
+                                "code": "help",
+                                "display": "Help-Button"
+                              }
+                            ],
+                            "text": "Intention"
+                          }
+                        }
+                      ],
+                      "linkId": "4845163953555_intention",
+                      "text": "ID Critère d'imagerie",
+                      "type": "display"
+                    }
+                  ]
+                },
+                {
+                  "linkId": "4048813839990",
+                  "text": "ID Patient",
+                  "type": "string",
+                  "item": [
+                    {
+                      "extension": [
+                        {
+                          "url": "http://hl7.org/fhir/StructureDefinition/questionnaire-itemControl",
+                          "valueCodeableConcept": {
+                            "coding": [
+                              {
+                                "system": "http://hl7.org/fhir/questionnaire-item-control",
+                                "code": "help",
+                                "display": "Help-Button"
+                              }
+                            ],
+                            "text": "Intention"
+                          }
+                        }
+                      ],
+                      "linkId": "4048813839990_intention",
+                      "text": "ID Patient",
+                      "type": "display"
+                    }
+                  ]
+                },
+                {
+                  "linkId": "1162117399874",
+                  "text": "Date de mesure",
+                  "type": "date",
+                  "required": true,
+                  "repeats": false,
+                  "item": [
+                    {
+                      "extension": [
+                        {
+                          "url": "http://hl7.org/fhir/StructureDefinition/questionnaire-itemControl",
+                          "valueCodeableConcept": {
+                            "coding": [
+                              {
+                                "system": "http://hl7.org/fhir/questionnaire-item-control",
+                                "code": "help",
+                                "display": "Help-Button"
+                              }
+                            ],
+                            "text": "Intention"
+                          }
+                        }
+                      ],
+                      "linkId": "1162117399874_intention",
+                      "text": "Date de mesure de la réponse avec critère d'imagerie",
+                      "type": "display"
+                    }
+                  ]
+                },
+                {
+                  "linkId": "5634734112354",
+                  "text": "Valeur",
+                  "type": "choice",
+                  "required": true,
+                  "repeats": false,
+                  "answerOption": [
+                    {
+                      "valueCoding": {
+                        "display": "Progression"
+                      }
+                    },
+                    {
+                      "valueCoding": {
+                        "display": "Stabilité"
+                      }
+                    },
+                    {
+                      "valueCoding": {
+                        "display": "Réponse"
+                      }
+                    }
+                  ],
+                  "item": [
+                    {
+                      "extension": [
+                        {
+                          "url": "http://hl7.org/fhir/StructureDefinition/questionnaire-itemControl",
+                          "valueCodeableConcept": {
+                            "coding": [
+                              {
+                                "system": "http://hl7.org/fhir/questionnaire-item-control",
+                                "code": "help",
+                                "display": "Help-Button"
+                              }
+                            ],
+                            "text": "Intention"
+                          }
+                        }
+                      ],
+                      "linkId": "5634734112354_intention",
+                      "text": "Valeur de la réponse avec critère d'imagerie",
+                      "type": "display"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "linkId": "4378727256029",
+              "text": "Critère oncologique",
+              "type": "group",
+              "required": false,
+              "repeats": false,
+              "item": [
+                {
+                  "linkId": "591184668749",
+                  "text": "ID Critère oncologique",
+                  "type": "string",
+                  "required": true,
+                  "repeats": false,
+                  "item": [
+                    {
+                      "extension": [
+                        {
+                          "url": "http://hl7.org/fhir/StructureDefinition/questionnaire-itemControl",
+                          "valueCodeableConcept": {
+                            "coding": [
+                              {
+                                "system": "http://hl7.org/fhir/questionnaire-item-control",
+                                "code": "help",
+                                "display": "Help-Button"
+                              }
+                            ],
+                            "text": "Intention"
+                          }
+                        }
+                      ],
+                      "linkId": "591184668749_intention",
+                      "text": "ID Critère oncologique",
+                      "type": "display"
+                    }
+                  ]
+                },
+                {
+                  "linkId": "5315014246189",
+                  "text": "ID Patient",
+                  "type": "string",
+                  "required": true,
+                  "repeats": false,
+                  "item": [
+                    {
+                      "extension": [
+                        {
+                          "url": "http://hl7.org/fhir/StructureDefinition/questionnaire-itemControl",
+                          "valueCodeableConcept": {
+                            "coding": [
+                              {
+                                "system": "http://hl7.org/fhir/questionnaire-item-control",
+                                "code": "help",
+                                "display": "Help-Button"
+                              }
+                            ],
+                            "text": "Intention"
+                          }
+                        }
+                      ],
+                      "linkId": "5315014246189_intention",
+                      "text": "ID Patient",
+                      "type": "display"
+                    }
+                  ]
+                },
+                {
+                  "linkId": "4361149724555",
+                  "text": "Date de mesure",
+                  "type": "date",
+                  "required": true,
+                  "repeats": false,
+                  "item": [
+                    {
+                      "extension": [
+                        {
+                          "url": "http://hl7.org/fhir/StructureDefinition/questionnaire-itemControl",
+                          "valueCodeableConcept": {
+                            "coding": [
+                              {
+                                "system": "http://hl7.org/fhir/questionnaire-item-control",
+                                "code": "help",
+                                "display": "Help-Button"
+                              }
+                            ],
+                            "text": "Intention"
+                          }
+                        }
+                      ],
+                      "linkId": "4361149724555_intention",
+                      "text": "Date de mesure  de la réponse avec critère oncologique",
+                      "type": "display"
+                    }
+                  ]
+                },
+                {
+                  "linkId": "3819285447486",
+                  "text": "Critère oncologique",
+                  "type": "choice",
+                  "required": true,
+                  "repeats": false,
+                  "answerOption": [
+                    {
+                      "valueCoding": {
+                        "display": "Progression"
+                      }
+                    },
+                    {
+                      "valueCoding": {
+                        "display": "Stabilité"
+                      }
+                    },
+                    {
+                      "valueCoding": {
+                        "display": "Réponse"
+                      }
+                    }
+                  ],
+                  "item": [
+                    {
+                      "extension": [
+                        {
+                          "url": "http://hl7.org/fhir/StructureDefinition/questionnaire-itemControl",
+                          "valueCodeableConcept": {
+                            "coding": [
+                              {
+                                "system": "http://hl7.org/fhir/questionnaire-item-control",
+                                "code": "help",
+                                "display": "Help-Button"
+                              }
+                            ],
+                            "text": "Intention"
+                          }
+                        }
+                      ],
+                      "linkId": "3819285447486_intention",
+                      "text": "Valeur de la réponse avec critère oncologique",
+                      "type": "display"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "linkId": "1307715321092",
+          "text": "Survie",
+          "type": "group",
+          "item": [
+            {
+              "linkId": "3681379608295",
+              "text": "Dernière nouvelle",
+              "type": "group",
+              "item": [
+                {
+                  "linkId": "1107132559038",
+                  "text": "ID Dernière nouvelle",
+                  "type": "string",
+                  "required": true,
+                  "repeats": false,
+                  "item": [
+                    {
+                      "extension": [
+                        {
+                          "url": "http://hl7.org/fhir/StructureDefinition/questionnaire-itemControl",
+                          "valueCodeableConcept": {
+                            "coding": [
+                              {
+                                "system": "http://hl7.org/fhir/questionnaire-item-control",
+                                "code": "help",
+                                "display": "Help-Button"
+                              }
+                            ],
+                            "text": "Intention"
+                          }
+                        }
+                      ],
+                      "linkId": "1107132559038_intention",
+                      "text": "ID Dernière nouvelle",
+                      "type": "display"
+                    }
+                  ]
+                },
+                {
+                  "linkId": "7486116445372",
+                  "text": "ID Patient",
+                  "type": "string",
+                  "required": true,
+                  "repeats": false,
+                  "item": [
+                    {
+                      "extension": [
+                        {
+                          "url": "http://hl7.org/fhir/StructureDefinition/questionnaire-itemControl",
+                          "valueCodeableConcept": {
+                            "coding": [
+                              {
+                                "system": "http://hl7.org/fhir/questionnaire-item-control",
+                                "code": "help",
+                                "display": "Help-Button"
+                              }
+                            ],
+                            "text": "Intention"
+                          }
+                        }
+                      ],
+                      "linkId": "7486116445372_intention",
+                      "text": "ID Patient",
+                      "type": "display"
+                    }
+                  ]
+                },
+                {
+                  "linkId": "8031789842384",
+                  "text": "Date de mesure",
+                  "type": "date",
+                  "required": true,
+                  "repeats": false,
+                  "item": [
+                    {
+                      "extension": [
+                        {
+                          "url": "http://hl7.org/fhir/StructureDefinition/questionnaire-itemControl",
+                          "valueCodeableConcept": {
+                            "coding": [
+                              {
+                                "system": "http://hl7.org/fhir/questionnaire-item-control",
+                                "code": "help",
+                                "display": "Help-Button"
+                              }
+                            ],
+                            "text": "Intention"
+                          }
+                        }
+                      ],
+                      "linkId": "8031789842384_intention",
+                      "text": "Date de mesure de la dernière nouvelle de survie",
+                      "type": "display"
+                    }
+                  ]
+                },
+                {
+                  "linkId": "6883922809427",
+                  "text": "Valeur",
+                  "type": "choice",
+                  "required": true,
+                  "repeats": false,
+                  "answerOption": [
+                    {
+                      "valueCoding": {
+                        "display": "vivant"
+                      }
+                    },
+                    {
+                      "valueCoding": {
+                        "display": "décédé"
+                      }
+                    }
+                  ],
+                  "item": [
+                    {
+                      "extension": [
+                        {
+                          "url": "http://hl7.org/fhir/StructureDefinition/questionnaire-itemControl",
+                          "valueCodeableConcept": {
+                            "coding": [
+                              {
+                                "system": "http://hl7.org/fhir/questionnaire-item-control",
+                                "code": "help",
+                                "display": "Help-Button"
+                              }
+                            ],
+                            "text": "Intention"
+                          }
+                        }
+                      ],
+                      "linkId": "6883922809427_intention",
+                      "text": "Valeur de la dernière nouvelle de survie",
+                      "type": "display"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "linkId": "7409313798411",
+      "text": "Traitement",
+      "type": "group",
+      "item": [
+        {
+          "linkId": "4943816280093",
+          "text": "Chirurgical",
+          "type": "group",
+          "item": [
+            {
+              "linkId": "7401271223995",
+              "text": "ID Traitement chirurgical",
+              "type": "string",
+              "required": true,
+              "repeats": false,
+              "item": [
+                {
+                  "extension": [
+                    {
+                      "url": "http://hl7.org/fhir/StructureDefinition/questionnaire-itemControl",
+                      "valueCodeableConcept": {
+                        "coding": [
+                          {
+                            "system": "http://hl7.org/fhir/questionnaire-item-control",
+                            "code": "help",
+                            "display": "Help-Button"
+                          }
+                        ],
+                        "text": "Intention"
+                      }
+                    }
+                  ],
+                  "linkId": "7401271223995_intention",
+                  "text": "ID Traitement chirurgical",
+                  "type": "display"
+                }
+              ]
+            },
+            {
+              "linkId": "7081948185680",
+              "text": "ID Patient",
+              "type": "string",
+              "required": true,
+              "repeats": false,
+              "item": [
+                {
+                  "extension": [
+                    {
+                      "url": "http://hl7.org/fhir/StructureDefinition/questionnaire-itemControl",
+                      "valueCodeableConcept": {
+                        "coding": [
+                          {
+                            "system": "http://hl7.org/fhir/questionnaire-item-control",
+                            "code": "help",
+                            "display": "Help-Button"
+                          }
+                        ],
+                        "text": "Intention"
+                      }
+                    }
+                  ],
+                  "linkId": "7081948185680_intention",
+                  "text": "ID Patient",
+                  "type": "display"
+                }
+              ]
+            },
+            {
+              "linkId": "2939378469373",
+              "text": "Date de l'acte",
+              "type": "date",
+              "required": true,
+              "repeats": false,
+              "item": [
+                {
+                  "extension": [
+                    {
+                      "url": "http://hl7.org/fhir/StructureDefinition/questionnaire-itemControl",
+                      "valueCodeableConcept": {
+                        "coding": [
+                          {
+                            "system": "http://hl7.org/fhir/questionnaire-item-control",
+                            "code": "help",
+                            "display": "Help-Button"
+                          }
+                        ],
+                        "text": "Intention"
+                      }
+                    }
+                  ],
+                  "linkId": "2939378469373_intention",
+                  "text": "Date de l'acte ",
+                  "type": "display"
+                }
+              ]
+            },
+            {
+              "linkId": "5157331319868",
+              "text": "Acte",
+              "type": "choice",
+              "required": true,
+              "repeats": false,
+              "answerValueSet": "http://purl.bioontology.org/ontology/SNOMEDCT/387713003",
+              "item": [
+                {
+                  "extension": [
+                    {
+                      "url": "http://hl7.org/fhir/StructureDefinition/questionnaire-itemControl",
+                      "valueCodeableConcept": {
+                        "coding": [
+                          {
+                            "system": "http://hl7.org/fhir/questionnaire-item-control",
+                            "code": "help",
+                            "display": "Help-Button"
+                          }
+                        ],
+                        "text": "Intention"
+                      }
+                    }
+                  ],
+                  "linkId": "5157331319868_intention",
+                  "text": "Acte chirurgical",
+                  "type": "display"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "linkId": "9508112935303",
+          "text": "Radiothérapie",
+          "type": "display"
+        },
+        {
+          "linkId": "8252597757083",
+          "text": "Chimiothérapie",
+          "type": "group",
+          "item": [
+            {
+              "linkId": "4404948242650",
+              "text": "ID Chimiothérapie",
+              "type": "string",
+              "required": true,
+              "repeats": false,
+              "item": [
+                {
+                  "extension": [
+                    {
+                      "url": "http://hl7.org/fhir/StructureDefinition/questionnaire-itemControl",
+                      "valueCodeableConcept": {
+                        "coding": [
+                          {
+                            "system": "http://hl7.org/fhir/questionnaire-item-control",
+                            "code": "help",
+                            "display": "Help-Button"
+                          }
+                        ],
+                        "text": "Intention"
+                      }
+                    }
+                  ],
+                  "linkId": "4404948242650_intention",
+                  "text": "ID Chimiothérapie",
+                  "type": "display"
+                }
+              ]
+            },
+            {
+              "linkId": "3524062555976",
+              "text": "ID Patient",
+              "type": "string",
+              "required": true,
+              "repeats": false,
+              "item": [
+                {
+                  "extension": [
+                    {
+                      "url": "http://hl7.org/fhir/StructureDefinition/questionnaire-itemControl",
+                      "valueCodeableConcept": {
+                        "coding": [
+                          {
+                            "system": "http://hl7.org/fhir/questionnaire-item-control",
+                            "code": "help",
+                            "display": "Help-Button"
+                          }
+                        ],
+                        "text": "Intention"
+                      }
+                    }
+                  ],
+                  "linkId": "3524062555976_intention",
+                  "text": "ID Patient",
+                  "type": "display"
+                }
+              ]
+            },
+            {
+              "linkId": "3969433777786",
+              "text": "Localisation",
+              "type": "choice",
+              "required": true,
+              "repeats": false,
+              "answerValueSet": "http://purl.bioontology.org/ontology/SNOMEDCT/123037004",
+              "item": [
+                {
+                  "extension": [
+                    {
+                      "url": "http://hl7.org/fhir/StructureDefinition/questionnaire-itemControl",
+                      "valueCodeableConcept": {
+                        "coding": [
+                          {
+                            "system": "http://hl7.org/fhir/questionnaire-item-control",
+                            "code": "help",
+                            "display": "Help-Button"
+                          }
+                        ],
+                        "text": "Intention"
+                      }
+                    }
+                  ],
+                  "linkId": "3969433777786_intention",
+                  "text": "Localisation de la chimiothérapie",
+                  "type": "display"
+                }
+              ]
+            },
+            {
+              "linkId": "8564473546748",
+              "text": "Protocole",
+              "type": "choice",
+              "required": true,
+              "repeats": false,
+              "answerValueSet": "http://purl.bioontology.org/ontology/SNOMEDCT/367336001",
+              "item": [
+                {
+                  "extension": [
+                    {
+                      "url": "http://hl7.org/fhir/StructureDefinition/questionnaire-itemControl",
+                      "valueCodeableConcept": {
+                        "coding": [
+                          {
+                            "system": "http://hl7.org/fhir/questionnaire-item-control",
+                            "code": "help",
+                            "display": "Help-Button"
+                          }
+                        ],
+                        "text": "Intention"
+                      }
+                    }
+                  ],
+                  "linkId": "8564473546748_intention",
+                  "text": "Protocole suivi pour la chimiothérapie",
+                  "type": "display"
+                }
+              ]
+            },
+            {
+              "linkId": "6333470029788",
+              "text": "Administration médicamenteuse",
+              "type": "group",
+              "item": [
+                {
+                  "linkId": "2246325950670",
+                  "text": "ID Administration médicamenteuse",
+                  "type": "string",
+                  "required": true,
+                  "repeats": false,
+                  "item": [
+                    {
+                      "extension": [
+                        {
+                          "url": "http://hl7.org/fhir/StructureDefinition/questionnaire-itemControl",
+                          "valueCodeableConcept": {
+                            "coding": [
+                              {
+                                "system": "http://hl7.org/fhir/questionnaire-item-control",
+                                "code": "help",
+                                "display": "Help-Button"
+                              }
+                            ],
+                            "text": "Intention"
+                          }
+                        }
+                      ],
+                      "linkId": "2246325950670_intention",
+                      "text": "ID Administration médicamenteuse",
+                      "type": "display"
+                    }
+                  ]
+                },
+                {
+                  "linkId": "763658203963",
+                  "text": "ID Patient",
+                  "type": "string",
+                  "required": true,
+                  "repeats": false,
+                  "item": [
+                    {
+                      "extension": [
+                        {
+                          "url": "http://hl7.org/fhir/StructureDefinition/questionnaire-itemControl",
+                          "valueCodeableConcept": {
+                            "coding": [
+                              {
+                                "system": "http://hl7.org/fhir/questionnaire-item-control",
+                                "code": "help",
+                                "display": "Help-Button"
+                              }
+                            ],
+                            "text": "Intention"
+                          }
+                        }
+                      ],
+                      "linkId": "763658203963_intention",
+                      "text": "ID Patient",
+                      "type": "display"
+                    }
+                  ]
+                },
+                {
+                  "linkId": "827671649690",
+                  "text": "Dosage",
+                  "type": "group",
+                  "item": [
+                    {
+                      "linkId": "9717490559412",
+                      "text": "ID Dosage",
+                      "type": "string",
+                      "required": true,
+                      "repeats": false,
+                      "item": [
+                        {
+                          "extension": [
+                            {
+                              "url": "http://hl7.org/fhir/StructureDefinition/questionnaire-itemControl",
+                              "valueCodeableConcept": {
+                                "coding": [
+                                  {
+                                    "system": "http://hl7.org/fhir/questionnaire-item-control",
+                                    "code": "help",
+                                    "display": "Help-Button"
+                                  }
+                                ],
+                                "text": "Intention"
+                              }
+                            }
+                          ],
+                          "linkId": "9717490559412_intention",
+                          "text": "ID Dosage",
+                          "type": "display"
+                        }
+                      ]
+                    },
+                    {
+                      "linkId": "3767063355920",
+                      "text": "ID Administration médicamenteuse",
+                      "type": "string",
+                      "required": true,
+                      "repeats": false,
+                      "item": [
+                        {
+                          "extension": [
+                            {
+                              "url": "http://hl7.org/fhir/StructureDefinition/questionnaire-itemControl",
+                              "valueCodeableConcept": {
+                                "coding": [
+                                  {
+                                    "system": "http://hl7.org/fhir/questionnaire-item-control",
+                                    "code": "help",
+                                    "display": "Help-Button"
+                                  }
+                                ],
+                                "text": "Intention"
+                              }
+                            }
+                          ],
+                          "linkId": "3767063355920_intention",
+                          "text": "ID Administration médicamenteuse",
+                          "type": "display"
+                        }
+                      ]
+                    },
+                    {
+                      "linkId": "8493627496033",
+                      "text": "Unité",
+                      "type": "string",
+                      "required": true,
+                      "repeats": false,
+                      "item": [
+                        {
+                          "extension": [
+                            {
+                              "url": "http://hl7.org/fhir/StructureDefinition/questionnaire-itemControl",
+                              "valueCodeableConcept": {
+                                "coding": [
+                                  {
+                                    "system": "http://hl7.org/fhir/questionnaire-item-control",
+                                    "code": "help",
+                                    "display": "Help-Button"
+                                  }
+                                ],
+                                "text": "Intention"
+                              }
+                            }
+                          ],
+                          "linkId": "8493627496033_intention",
+                          "text": "Unité du dosage",
+                          "type": "display"
+                        }
+                      ]
+                    },
+                    {
+                      "linkId": "5638458576987",
+                      "text": "Voie d'administration",
+                      "type": "choice",
+                      "required": true,
+                      "repeats": false,
+                      "answerValueSet": "http://purl.bioontology.org/ontology/SNOMEDCT/284009009",
+                      "item": [
+                        {
+                          "extension": [
+                            {
+                              "url": "http://hl7.org/fhir/StructureDefinition/questionnaire-itemControl",
+                              "valueCodeableConcept": {
+                                "coding": [
+                                  {
+                                    "system": "http://hl7.org/fhir/questionnaire-item-control",
+                                    "code": "help",
+                                    "display": "Help-Button"
+                                  }
+                                ],
+                                "text": "Intention"
+                              }
+                            }
+                          ],
+                          "linkId": "5638458576987_intention",
+                          "text": "Voie d'administration de l'administration",
+                          "type": "display"
+                        }
+                      ]
+                    },
+                    {
+                      "linkId": "4993095316882",
+                      "text": "Quantité unitaire",
+                      "type": "quantity",
+                      "required": true,
+                      "repeats": false,
+                      "item": [
+                        {
+                          "extension": [
+                            {
+                              "url": "http://hl7.org/fhir/StructureDefinition/questionnaire-itemControl",
+                              "valueCodeableConcept": {
+                                "coding": [
+                                  {
+                                    "system": "http://hl7.org/fhir/questionnaire-item-control",
+                                    "code": "help",
+                                    "display": "Help-Button"
+                                  }
+                                ],
+                                "text": "Intention"
+                              }
+                            }
+                          ],
+                          "linkId": "4993095316882_intention",
+                          "text": "Quantité unitaire de l'administration médicamenteuse",
+                          "type": "display"
+                        }
+                      ]
+                    },
+                    {
+                      "linkId": "4971075041480",
+                      "text": "Durée",
+                      "type": "string",
+                      "required": true,
+                      "repeats": false,
+                      "item": [
+                        {
+                          "extension": [
+                            {
+                              "url": "http://hl7.org/fhir/StructureDefinition/questionnaire-itemControl",
+                              "valueCodeableConcept": {
+                                "coding": [
+                                  {
+                                    "system": "http://hl7.org/fhir/questionnaire-item-control",
+                                    "code": "help",
+                                    "display": "Help-Button"
+                                  }
+                                ],
+                                "text": "Intention"
+                              }
+                            }
+                          ],
+                          "linkId": "4971075041480_intention",
+                          "text": "Durée de l'administration médicamenteuse",
+                          "type": "display"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "linkId": "7898480765070",
+                  "text": "Médicament administré",
+                  "type": "group",
+                  "item": [
+                    {
+                      "linkId": "1589748518422",
+                      "text": "ID Médicament administré",
+                      "type": "string",
+                      "required": true,
+                      "repeats": false,
+                      "item": [
+                        {
+                          "extension": [
+                            {
+                              "url": "http://hl7.org/fhir/StructureDefinition/questionnaire-itemControl",
+                              "valueCodeableConcept": {
+                                "coding": [
+                                  {
+                                    "system": "http://hl7.org/fhir/questionnaire-item-control",
+                                    "code": "help",
+                                    "display": "Help-Button"
+                                  }
+                                ],
+                                "text": "Intention"
+                              }
+                            }
+                          ],
+                          "linkId": "1589748518422_intention",
+                          "text": "ID Médicament administré",
+                          "type": "display"
+                        }
+                      ]
+                    },
+                    {
+                      "linkId": "2322273076143",
+                      "text": "ID Administration médicamenteuse",
+                      "type": "string",
+                      "required": true,
+                      "repeats": false,
+                      "item": [
+                        {
+                          "extension": [
+                            {
+                              "url": "http://hl7.org/fhir/StructureDefinition/questionnaire-itemControl",
+                              "valueCodeableConcept": {
+                                "coding": [
+                                  {
+                                    "system": "http://hl7.org/fhir/questionnaire-item-control",
+                                    "code": "help",
+                                    "display": "Help-Button"
+                                  }
+                                ],
+                                "text": "Intention"
+                              }
+                            }
+                          ],
+                          "linkId": "2322273076143_intention",
+                          "text": "ID Administration médicamenteuse",
+                          "type": "display"
+                        }
+                      ]
+                    },
+                    {
+                      "linkId": "3637707202138",
+                      "text": "Nom commercial",
+                      "type": "choice",
+                      "required": true,
+                      "repeats": false,
+                      "answerValueSet": "http://base-donnees-publique.medicaments.gouv.fr",
+                      "item": [
+                        {
+                          "extension": [
+                            {
+                              "url": "http://hl7.org/fhir/StructureDefinition/questionnaire-itemControl",
+                              "valueCodeableConcept": {
+                                "coding": [
+                                  {
+                                    "system": "http://hl7.org/fhir/questionnaire-item-control",
+                                    "code": "help",
+                                    "display": "Help-Button"
+                                  }
+                                ],
+                                "text": "Intention"
+                              }
+                            }
+                          ],
+                          "linkId": "3637707202138_intention",
+                          "text": "Nom commercial du médicament",
+                          "type": "display"
+                        }
+                      ]
+                    },
+                    {
+                      "linkId": "3830865855762",
+                      "text": "Molécule",
+                      "type": "choice",
+                      "required": true,
+                      "repeats": false,
+                      "answerValueSet": "http://purl.bioontology.org/ontology/SNOMEDCT/105590001",
+                      "item": [
+                        {
+                          "extension": [
+                            {
+                              "url": "http://hl7.org/fhir/StructureDefinition/questionnaire-itemControl",
+                              "valueCodeableConcept": {
+                                "coding": [
+                                  {
+                                    "system": "http://hl7.org/fhir/questionnaire-item-control",
+                                    "code": "help",
+                                    "display": "Help-Button"
+                                  }
+                                ],
+                                "text": "Intention"
+                              }
+                            }
+                          ],
+                          "linkId": "3830865855762_intention",
+                          "text": "Molécule active",
+                          "type": "display"
+                        }
+                      ]
+                    },
+                    {
+                      "linkId": "1359377308224",
+                      "text": "Concentration",
+                      "type": "quantity",
+                      "required": true,
+                      "repeats": false,
+                      "item": [
+                        {
+                          "extension": [
+                            {
+                              "url": "http://hl7.org/fhir/StructureDefinition/questionnaire-itemControl",
+                              "valueCodeableConcept": {
+                                "coding": [
+                                  {
+                                    "system": "http://hl7.org/fhir/questionnaire-item-control",
+                                    "code": "help",
+                                    "display": "Help-Button"
+                                  }
+                                ],
+                                "text": "Intention"
+                              }
+                            }
+                          ],
+                          "linkId": "1359377308224_intention",
+                          "text": "Concentration",
+                          "type": "display"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

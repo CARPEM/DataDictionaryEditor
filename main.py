@@ -6,6 +6,7 @@ from fastapi.staticfiles import StaticFiles
 
 import db
 import export as exp
+import fhir_import
 import git_utils
 from models import ConfigItemIn, ElementCreate, ElementOut, ElementUpdate
 
@@ -174,6 +175,52 @@ async def snomed_search(term: str = Query(..., min_length=2)):
             "fsn": concept.get("fsn", {}).get("term", ""),
         })
     return results
+
+
+# ── FHIR Questionnaire import ─────────────────────────────────────────
+
+from fastapi import UploadFile, File, Form
+import json as _json
+
+
+@app.post("/import/fhir-questionnaire")
+async def import_fhir_parse(file: UploadFile = File(...), reach: str = Form("[]")):
+    """Parse a FHIR Questionnaire and return preview elements (not saved)."""
+    try:
+        raw = await file.read()
+        data = _json.loads(raw)
+    except Exception:
+        raise HTTPException(400, "Invalid JSON file")
+    if data.get("resourceType") != "Questionnaire":
+        raise HTTPException(400, "File is not a FHIR Questionnaire (missing resourceType)")
+    reach_list = _json.loads(reach) if isinstance(reach, str) else reach
+    if not reach_list:
+        raise HTTPException(422, "At least one reach value is required")
+    elements = fhir_import.parse_questionnaire(data, reach_list)
+    meta = fhir_import.questionnaire_metadata(data)
+    return {"metadata": meta, "elements": elements}
+
+
+@app.post("/import/fhir-questionnaire/confirm", status_code=201)
+async def import_fhir_confirm(body: list[dict]):
+    """Create multiple elements from a confirmed import selection."""
+    created = []
+    skipped = []
+    for el in body:
+        # Strip preview-only fields
+        el.pop("_linkId", None)
+        el.pop("_fhir_type", None)
+        el.pop("_required", None)
+        identifier = el.get("identifier", "")
+        if db.get_element_by_identifier(identifier):
+            skipped.append(identifier)
+            continue
+        try:
+            result = db.create_element(el)
+            created.append(result["identifier"])
+        except Exception as exc:
+            skipped.append(f"{identifier} ({exc})")
+    return {"created": len(created), "skipped": skipped}
 
 
 # ── SPA ────────────────────────────────────────────────────────────────────

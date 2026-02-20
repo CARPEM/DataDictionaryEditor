@@ -16,6 +16,7 @@ A lightweight, single-page web application for managing a structured **oncology 
 | **Sorting** | Click any column header to sort ascending/descending |
 | **SNOMED CT search** | Inline concept search powered by the [Snowstorm public API](https://browser.ihtsdotools.org); populates both concept ID and FSN |
 | **LOINC & FHIR fields** | Store LOINC code and FHIR path alongside each element |
+| **FHIR import** | Import data elements from a FHIR Questionnaire JSON file — parse, preview, select, and bulk-create |
 | **Admin tab** | Manage configurable closed lists for Reach, Group, and Data Sources |
 | **Multi-reach** | A data element can belong to several reach values simultaneously |
 | **YAML export** | Per-element YAML export committed to git automatically |
@@ -46,12 +47,15 @@ DataDictionaryEditor/
 ├── db.py              # SQLite schema, additive migrations, CRUD helpers
 ├── models.py          # Pydantic v2 request/response models
 ├── export.py          # YAML serialization, ZIP builder, patient CSV builder
+├── fhir_import.py     # FHIR Questionnaire parser — extracts elements from uploaded JSON
 ├── git_utils.py       # git add/commit via subprocess
 ├── requirements.txt
+├── import/            # Example FHIR Questionnaire files
+│   └── carpem_quest.json
 ├── static/
-│   ├── index.html     # Single-page app (two tabs: Dictionary + Admin)
+│   ├── index.html     # Single-page app (three tabs: Dictionary + Import + Admin)
 │   ├── style.css      # Hand-written CSS, no framework
-│   └── app.js         # Vanilla JS: fetch API, table render, modal, SNOMED search, admin CRUD
+│   └── app.js         # Vanilla JS: fetch API, table render, modal, SNOMED search, import, admin CRUD
 └── output/            # Independent git repo — one .yml per identifier
     └── .git/
 ```
@@ -124,6 +128,38 @@ Each data element (`OncologyDataElement`) has the following fields:
 | `POST` | `/config/{list}` | Add item to a config list |
 | `PUT` | `/config/{list}/{id}` | Rename config list item |
 | `DELETE` | `/config/{list}/{id}` | Remove config list item |
+| `POST` | `/import/fhir-questionnaire` | Upload & parse a FHIR Questionnaire JSON — returns preview elements |
+| `POST` | `/import/fhir-questionnaire/confirm` | Create selected elements from a parsed import |
+
+---
+
+## FHIR Questionnaire import
+
+The **Import** tab lets you prepopulate the dictionary from a [FHIR Questionnaire](https://www.hl7.org/fhir/questionnaire.html) JSON file.
+
+### Workflow
+
+1. Open the **Import** tab.
+2. Select one or more **Reach** values to assign to imported elements.
+3. Upload a FHIR Questionnaire `.json` file (an example is provided in `import/carpem_quest.json`).
+4. Click **Parse questionnaire** — the backend recursively walks the item tree and extracts all leaf data items.
+5. Review the **preview table**: group path, name, FHIR type, generated identifier, description, and SNOMED CT code.
+6. **Select or deselect** individual rows (or use Select all / Select none).
+7. Click **Import selected** — chosen elements are created in the database. Duplicates (by identifier) are skipped.
+
+### Mapping
+
+| FHIR Questionnaire field | Dictionary element field |
+|---|---|
+| Nested group hierarchy (e.g. `Cancer > Stade oncologique`) | `group` |
+| `item.text` | `data_name` and `data_name_fr` |
+| Generated from reach + group path + name | `identifier` |
+| `item.type` (`string`, `date`, `choice`, `quantity`, …) | `fhir_path` hint |
+| Help-button display sub-item `.text` (intention) | `description_plain_fr` |
+| `answerValueSet` with SNOMED CT URI | `snomed_ct` (concept ID) |
+| `answerOption` inline values | `description_medical` |
+| User-selected reach | `reach` |
+| — | `extraction_type` = `manual_entry`, `status` = `draft`, `version` = `1.0.0` |
 
 ---
 

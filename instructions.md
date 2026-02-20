@@ -25,13 +25,16 @@ data_dict/
 ├── db.py            # SQLite schema, migrations, CRUD helpers
 ├── models.py        # Pydantic models (validation)
 ├── export.py        # YAML serialization, ZIP builder, patient CSV builder
+├── fhir_import.py   # FHIR Questionnaire parser — extracts elements from uploaded JSON
 ├── git_utils.py     # git add/commit via subprocess
 ├── requirements.txt
 ├── data_dict.db     # SQLite database (runtime, not committed)
+├── import/          # Example FHIR Questionnaire files
+│   └── carpem_quest.json
 ├── static/
-│   ├── index.html   # Single page
+│   ├── index.html   # Single page (three tabs: Dictionary, Import, Admin)
 │   ├── style.css    # Minimal hand-written CSS
-│   └── app.js       # Vanilla JS: fetch API, table, modal, SNOMED search
+│   └── app.js       # Vanilla JS: fetch API, table, modal, SNOMED search, import
 └── output/          # Git-tracked directory — one .yml file per identifier
     └── .git/
 ```
@@ -59,6 +62,7 @@ SNOMED CT search|🔍 button opens an inline search panel powered by the Snowsto
 Export YAML|↑ button per row — writes `output/<identifier>.yml` and auto-commits to git
 Bulk Export|Downloads a ZIP of all YAML files and auto-commits all to git in one commit
 Patient export|Downloads `dictionnaire_patient.csv` — two columns only: French name and plain French description; UTF-8 BOM for Excel compatibility
+FHIR import|Import tab: upload a FHIR Questionnaire JSON, preview extracted elements in a table with checkboxes, and bulk-create selected elements into the dictionary
 
 # Data elements
 
@@ -102,6 +106,8 @@ OncologyDataElement {
 | GET | `/export/patient` | Return patient CSV (`data_name_fr` + `description_plain_fr`) |
 | POST | `/export/{id}` | Export single YAML file, git commit |
 | GET | `/snomed/search?term=` | Proxy to Snowstorm API, returns list of `{conceptId, pt, fsn}` |
+| POST | `/import/fhir-questionnaire` | Upload & parse a FHIR Questionnaire JSON — returns metadata + preview elements (not saved) |
+| POST | `/import/fhir-questionnaire/confirm` | Create selected elements from a parsed import; skips duplicate identifiers |
 
 # YAML output format
 
@@ -151,4 +157,28 @@ Only rows where at least one French field is filled are included.
 - A default git author (`Data Dictionary <data-dict@local>`) is configured automatically if none is set.
 - Single export: commits the one YAML file with message `export: <identifier> v<version>`.
 - Bulk export: commits all YAML files in a single commit with message `bulk export: N elements`.
-x 
+
+# FHIR Questionnaire import
+
+The **Import** tab allows prepopulating the dictionary from a FHIR Questionnaire JSON file.
+
+## Workflow
+
+1. Open the **Import** tab.
+2. Select one or more **Reach** values to assign to imported elements.
+3. Upload a FHIR Questionnaire `.json` file (example: `import/carpem_quest.json`).
+4. Click **Parse questionnaire** — the backend recursively walks the item tree and extracts leaf data items.
+5. Review the preview table: group path, name, FHIR type, generated identifier, description, SNOMED CT code.
+6. Select or deselect individual rows (or use Select all / Select none).
+7. Click **Import selected** — elements are created in the database; duplicates (by identifier) are skipped.
+
+## Mapping rules
+
+- **Group**: full hierarchy path joined with ` > ` (e.g. `Cancer > Stade oncologique`).
+- **Identifier**: auto-generated as `<REACH>_<GROUP_PATH>_<DATA_NAME>` (normalized, uppercase).
+- **data_name / data_name_fr**: from item `text`.
+- **description_plain_fr**: from the help-button display sub-item (intention text).
+- **snomed_ct**: extracted from `answerValueSet` if it contains a SNOMED CT URI.
+- **description_medical**: inline `answerOption` values and valueSet references.
+- **fhir_path**: mapped from FHIR item type (`string`, `date`, `choice` → `CodeableConcept`, `quantity` → `Quantity`).
+- **Defaults**: `extraction_type` = `manual_entry`, `status` = `draft`, `version` = `1.0.0`.
