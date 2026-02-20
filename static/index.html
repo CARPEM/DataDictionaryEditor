@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Oncology Data Dictionary</title>
+  <link rel="stylesheet" href="/static/style.css?v=3" />
+</head>
+<body>
+
+<header>
+  <h1>Oncology Data Dictionary</h1>
+  <nav id="tabs">
+    <button class="tab active" data-tab="dictionary">Dictionary</button>
+    <button class="tab" data-tab="admin">&#9881; Administration</button>
+  </nav>
+  <div id="header-actions">
+    <button id="btn-add" class="btn btn-primary">+ Add element</button>
+    <button id="btn-bulk-export" class="btn btn-secondary">&#8593; Bulk export (ZIP)</button>
+    <button id="btn-patient-export" class="btn btn-secondary">&#128100; Vue patient (CSV)</button>
+  </div>
+</header>
+
+<!-- ══════════════════════════════════════════════════════════════════════ -->
+<!--  DICTIONARY TAB                                                       -->
+<!-- ══════════════════════════════════════════════════════════════════════ -->
+<div id="tab-dictionary">
+
+  <section id="filters">
+    <label>Identifier<input type="text" id="f-identifier" placeholder="search…" /></label>
+    <label>Reach<select id="f-reach"><option value="">All</option></select></label>
+    <label>Group<select id="f-group"><option value="">All</option></select></label>
+    <label>Status
+      <select id="f-status">
+        <option value="">All</option>
+        <option>draft</option><option>validated</option><option>deprecated</option>
+      </select>
+    </label>
+    <button id="btn-reset-filters" class="btn btn-ghost">Reset</button>
+
+    <!-- Column picker -->
+    <div id="col-picker-wrapper">
+      <button id="btn-col-picker" class="btn btn-ghost" title="Show/hide columns">&#9645; Columns</button>
+      <div id="col-picker-panel" class="hidden"></div>
+    </div>
+  </section>
+
+  <div id="notification" class="notification hidden"></div>
+
+  <div id="table-wrapper">
+    <table id="data-table">
+      <thead>
+        <tr>
+          <th data-col="identifier">Identifier</th>
+          <th data-col="reach">Reach</th>
+          <th data-col="grp">Group</th>
+          <th data-col="data_name">Name</th>
+          <th data-col="data_name_fr">Nom (FR)</th>
+          <th data-col="snomed_ct">SNOMED CT</th>
+          <th data-col="loinc_code">LOINC</th>
+          <th data-col="fhir_path">FHIR path</th>
+          <th data-col="description_medical" class="col-desc">Medical description</th>
+          <th data-col="description_plain_fr" class="col-desc">Plain FR</th>
+          <th data-col="source_data">Sources</th>
+          <th data-col="extraction_type">Extraction</th>
+          <th data-col="version">Version</th>
+          <th data-col="status">Status</th>
+          <th data-col="steward">Steward</th>
+          <th data-col="technical_owner">Tech owner</th>
+          <th class="col-actions">Actions</th>
+        </tr>
+      </thead>
+      <tbody id="tbody"></tbody>
+    </table>
+  </div>
+
+</div><!-- /tab-dictionary -->
+
+<!-- ══════════════════════════════════════════════════════════════════════ -->
+<!--  ADMIN TAB                                                            -->
+<!-- ══════════════════════════════════════════════════════════════════════ -->
+<div id="tab-admin" class="hidden">
+  <div id="notification-admin" class="notification hidden" style="margin:10px 20px"></div>
+  <div class="admin-grid">
+
+    <div class="admin-panel">
+      <h2>Reach values</h2>
+      <ul class="config-list" id="cfg-reach"></ul>
+      <form class="config-add-form" data-list="reach">
+        <input type="text" placeholder="New reach…" required />
+        <button type="submit" class="btn btn-primary btn-sm">Add</button>
+      </form>
+    </div>
+
+    <div class="admin-panel">
+      <h2>Group values</h2>
+      <ul class="config-list" id="cfg-group"></ul>
+      <form class="config-add-form" data-list="group">
+        <input type="text" placeholder="New group…" required />
+        <button type="submit" class="btn btn-primary btn-sm">Add</button>
+      </form>
+    </div>
+
+    <div class="admin-panel">
+      <h2>Data sources</h2>
+      <ul class="config-list" id="cfg-source"></ul>
+      <form class="config-add-form" data-list="source">
+        <input type="text" placeholder="New source…" required />
+        <button type="submit" class="btn btn-primary btn-sm">Add</button>
+      </form>
+    </div>
+
+  </div>
+</div><!-- /tab-admin -->
+
+<!-- ══════════════════════════════════════════════════════════════════════ -->
+<!--  ELEMENT MODAL                                                        -->
+<!-- ══════════════════════════════════════════════════════════════════════ -->
+<div id="modal-overlay" class="hidden">
+  <div id="modal">
+    <h2 id="modal-title">Element</h2>
+    <form id="modal-form" novalidate>
+      <div class="form-grid">
+
+        <label class="required">Identifier
+          <div class="identifier-row">
+            <input name="identifier" required />
+            <button type="button" id="btn-regen-id" title="Re-generate from Reach / Group / Data name">&#8635;</button>
+          </div>
+        </label>
+        <label class="required">Data name
+          <input name="data_name" required />
+        </label>
+        <label>Nom (FR)
+          <input name="data_name_fr" placeholder="Nom en français" />
+        </label>
+
+        <label class="required">Reach <span class="hint">(select one or more)</span>
+          <div class="checkbox-list" id="reach-checkboxes"></div>
+        </label>
+        <label class="required">Group
+          <select name="group" required id="group-select">
+            <option value="">— choose —</option>
+          </select>
+        </label>
+
+        <label>SNOMED CT
+          <div class="snomed-wrapper">
+            <div class="snomed-input-row">
+              <input name="snomed_ct" placeholder="concept ID" autocomplete="off" />
+              <button type="button" id="btn-snomed-search" title="Search SNOMED CT concepts">&#128269;</button>
+            </div>
+            <div id="snomed-panel" class="snomed-panel hidden">
+              <input id="snomed-term" class="snomed-term-input" placeholder="Search term…" autocomplete="off" />
+              <div id="snomed-results" class="snomed-results"></div>
+            </div>
+          </div>
+        </label>
+        <label>SNOMED expression
+          <input name="snomed_expression" />
+        </label>
+
+        <label>LOINC code
+          <input name="loinc_code" placeholder="e.g. 8480-6" />
+        </label>
+        <label>FHIR path <span class="hint">(e.g. Observation.valueQuantity)</span>
+          <input name="fhir_path" placeholder="ResourceType.attribute" />
+        </label>
+
+        <label class="full-width">Medical description
+          <textarea name="description_medical" rows="6"></textarea>
+        </label>
+        <label class="full-width">Plain description (FR)
+          <textarea name="description_plain_fr" rows="6"></textarea>
+        </label>
+
+        <label class="full-width required">Sources <span class="hint">(select from list)</span>
+          <div class="checkbox-list" id="source-checkboxes"></div>
+        </label>
+
+        <label class="required">Extraction type
+          <select name="extraction_type" required>
+            <option value="">— choose —</option>
+            <option>direct_copy</option><option>structured_query</option>
+            <option>nlp_regex</option><option>transformer</option>
+            <option>LLM</option><option>manual_entry</option>
+          </select>
+        </label>
+        <label>Extraction details
+          <input name="extraction_details" />
+        </label>
+
+        <label class="required">Version
+          <input name="version" required placeholder="1.0.0" />
+        </label>
+        <label class="required">Status
+          <select name="status" required>
+            <option>draft</option><option>validated</option><option>deprecated</option>
+          </select>
+        </label>
+
+        <label>Steward
+          <input name="steward" />
+        </label>
+        <label>Technical owner
+          <input name="technical_owner" />
+        </label>
+      </div>
+
+      <div id="modal-errors" class="error-list hidden"></div>
+      <div class="modal-footer">
+        <button type="button" id="modal-cancel" class="btn btn-ghost">Cancel</button>
+        <button type="submit" class="btn btn-primary">Save</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<script src="/static/app.js?v=3"></script>
+</body>
+</html>
