@@ -151,4 +151,4 @@ Only rows where at least one French field is filled are included.
 - A default git author (`Data Dictionary <data-dict@local>`) is configured automatically if none is set.
 - Single export: commits the one YAML file with message `export: <identifier> v<version>`.
 - Bulk export: commits all YAML files in a single commit with message `bulk export: N elements`.
-x
+x 
